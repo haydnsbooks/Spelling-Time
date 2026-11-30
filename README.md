@@ -93,6 +93,8 @@ The top of **Word List** shows the week's focus, from these fields of each week 
 
 Weeks where the PLD teaching sequence says to create your own passage now have one (`ps` is `written`). Each passage has `c` (the correct text, also used for the phonic passage and dictation) and `e` (the editing version, with 15 mistakes).
 
+No passage is used in two weeks of the same stage where PLD gives an alternative. Stage 3 Term 1 Week 8 uses the alternative *Bunny Dinner* (A Climbing Lamb stays in Term 3 Week 2) and Stage 3 Term 4 Week 2 uses the alternative *Beware of the Monster* (Major Grey stays in Term 4 Week 8). New passages are added to the end of a stage's `passages` list, so the other weeks' `p` numbers don't change. Two repeats are left as PLD sets them, as no alternative is given: Stage 5 *Exceptional Medical Care* (Term 1 Week 2 and Term 4 Week 2) and Stage 6 *A Union of Art and Nature* (Term 1 Week 2 and Term 2 Week 1). The passage, editing and dictation activities don't save results, so changing a passage doesn't change any student's progress or medals. If none of the week's list words are in the passage, the Phonic Passage page leaves out the Hide list words button.
+
 ## Releasing an update (version check)
 
 When someone presses a login button (student **That's me** or teacher **Log in**), the app checks `version.json` on GitHub. If the iPad is running an older copy, a pop-up asks them to tap **Update the app**. That button re-downloads every app file and reloads the page.

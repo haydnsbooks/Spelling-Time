@@ -15,7 +15,7 @@ const SHOP = window.SUPERMARKET || {version:0,aisles:[]};
    When you upload a new version to GitHub, change APP_VERSION here AND "version" in version.json
    to the same new value (e.g. the date plus a number). When a login button is pressed, the app
    compares the two; if the iPad is running an older copy, it asks the student/teacher to update. */
-const APP_VERSION = '2026-11-20.1';
+const APP_VERSION = '2026-11-30.1';
 const APP_FILES = ['index.html','css/styles.css','js/app.js','js/config.js','data/class-list.js','data/pld-data.js','data/content.js','data/word-info.js','data/supermarket.js','data/dictionary.js'];
 async function latestVersion(){
   const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),5000);
@@ -1814,11 +1814,13 @@ function noPassage(body){
 function actPassage(){
   const body=shell('passage'); const P=passageData(); if(!P) return noPassage(body);
   const m=listWordMatcher();
-  const html=P.c.split(/(\s+)/).map(t=>/^\s+$/.test(t)?t:(m(t)?`<mark>${esc(t)}</mark>`:esc(t))).join('');
+  let hits=0;
+  const html=P.c.split(/(\s+)/).map(t=>/^\s+$/.test(t)?t:(m(t)?(hits++,`<mark>${esc(t)}</mark>`):esc(t))).join('');
   body.innerHTML=`<h3>${esc(P.t)}</h3>
-  <div class="tools"><button class="btn primary small" id="read"><span aria-hidden="true">🔊</span> Read it to me</button><button class="btn small" id="stop">Stop</button><button class="btn small" id="hl">Hide list words</button></div>
+  <div class="tools"><button class="btn primary small" id="read"><span aria-hidden="true">🔊</span> Read it to me</button><button class="btn small" id="stop">Stop</button>${hits?'<button class="btn small" id="hl">Hide list words</button>':''}</div>
   <div class="passage" id="ptxt">${html}</div>`;
   $('#read').onclick=()=>speak(P.c,0.9); $('#stop').onclick=stopSpeech;
+  if(!hits) return;                                  // some PLD alternative passages don't use this week's list words
   let on=true; $('#hl').onclick=e=>{ on=!on; $('#ptxt').classList.toggle('nohl',!on); e.currentTarget.textContent=on?'Hide list words':'Show list words'; };
 }
 

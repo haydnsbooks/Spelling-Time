@@ -83,6 +83,21 @@ The pop-up text lives in `data/word-info.js`, one line per word. The first lines
 
 The **Part of Speech** row explains how the word is used in each part of speech, e.g. *Noun: A monitor is a screen for a computer. Verb: To monitor something means to keep looking at it and checking it carefully.* These sentences are in the `u` field of each line in `data/word-info.js`.
 
+## Homophone clues in Spelling Test 2
+
+Spelling Test 2 only reads the word out, so a student can't tell *two*, *to* and *too* apart. When a word and its homophone are **both in the same week's list**, the test shows a clue under **Play word**: the word's cloze sentence from `data/content.js` (with a **Hear the sentence** button that reads it with the word in it), or its definition if there's no sentence. A word whose homophone isn't in that week's list gets no clue. The results table adds a **Clue** column in those weeks.
+
+The homophone groups are in `HOMOPHONES` in `js/app.js`, just above Spelling Test 2. These weeks currently get clues:
+
+- Stage 2 Term 1 Week 5 (List 40): be/bee, see/sea, been/bean, reed/read, meet/meat
+- Stage 2 Term 3 Week 5 (List 41): plain/plane, sale/sail, hear/here, some/sum, one/won
+- Stage 2 Term 3 Week 6 (List 42): two/to/too, by/buy/bye, knew/new, know/no
+- Stage 2 Term 3 Week 8 (List 44): their/there
+- Stage 3 Term 2 Week 6 (List 25): pear/pair
+- Stage 3 Term 4 Week 9 (List 61): for/four/fore, knot/not, which/witch, weak/week, saw/sore/soar
+
+If you add a word to a list, or change a cloze sentence for one of these words, make sure the sentence only fits one word in the group.
+
 ## Weekly focus and passages
 
 The top of **Word List** shows the week's focus, from these fields of each week in `data/pld-data.js`:

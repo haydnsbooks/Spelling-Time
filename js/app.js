@@ -15,7 +15,7 @@ const SHOP = window.SUPERMARKET || {version:0,aisles:[]};
    When you upload a new version to GitHub, change APP_VERSION here AND "version" in version.json
    to the same new value (e.g. the date plus a number). When a login button is pressed, the app
    compares the two; if the iPad is running an older copy, it asks the student/teacher to update. */
-const APP_VERSION = '2026-11-30.1';
+const APP_VERSION = '2026-12-08.1';
 const APP_FILES = ['index.html','css/styles.css','js/app.js','js/config.js','data/class-list.js','data/pld-data.js','data/content.js','data/word-info.js','data/supermarket.js','data/dictionary.js'];
 async function latestVersion(){
   const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),5000);
@@ -1895,20 +1895,50 @@ function testEasy(){
   word();
 }
 
+/* ---------- Homophones in the same week's list ----------
+   Words that sound the same as each other. When two or more words from one group are in the
+   SAME week's list, Spelling Test 2 shows a clue for them (the cloze sentence, or the definition
+   if there's no sentence), because hearing the word alone can't tell you which spelling is wanted.
+   A word whose homophone isn't in that week's list gets no clue. Add a group here if a list changes. */
+const HOMOPHONES=[
+  ['be','bee'],['see','sea'],['been','bean'],['reed','read'],['meet','meat'],
+  ['plain','plane'],['sale','sail'],['hear','here'],['some','sum'],['one','won'],
+  ['two','to','too'],['by','buy','bye'],['knew','new'],['know','no'],['their','there',"they're"],
+  ['pear','pair','pare'],['for','four','fore'],['knot','not'],['which','witch'],['weak','week'],['saw','sore','soar'],
+  ['where','wear'],['flour','flower'],['our','hour'],['right','write'],['road','rode'],['tail','tale'],['blue','blew'],
+  ['eight','ate'],['hole','whole'],['night','knight'],['peace','piece'],['threw','through'],['wait','weight'],['whether','weather']
+];
+function homophonesInList(words){
+  const inList=new Set(words.map(w=>w.toLowerCase())), out=new Set();
+  HOMOPHONES.forEach(g=>{ const hit=g.filter(w=>inList.has(w)); if(hit.length>1) hit.forEach(w=>out.add(w)); });
+  return out;
+}
+function homophoneClue(word){   // {html, said}: the clue to show, and the full sentence to read aloud (with the word in it)
+  const c=contentFor(word)||{}, info=WORD_INFO[word]||WORD_INFO[word.toLowerCase()]||{};
+  if(c.s&&c.s.includes('___')) return {html:esc(c.s).replace('___','<span class="blank">&nbsp;</span>'), said:c.s.replace('___',word)};
+  const d=c.d||info.d;
+  return d?{html:`<span class="muted">Meaning:</span> “${esc(d)}”`, said:''}:null;
+}
+
 /* ---------- Spelling test (Hard) – traditional test ---------- */
 function testHard(){
   const activity='testHard'; const body=shell(activity); const L=listData();
   const items=shuffle(L.w), answers=[]; let i=0;
+  const homo=homophonesInList(L.w.map(x=>x[0]));
+  const clueOf=x=>homo.has(x[0].toLowerCase())?homophoneClue(x[0]):null;
   function next(){
-    if(i>=items.length) return finishScored(body,activity,items.map((x,k)=>({ok:same(answers[k]||'',x[0]),given:answers[k]||'',correct:chunk(x)})));
-    const x=items[i];
+    if(i>=items.length) return finishScored(body,activity,items.map((x,k)=>{ const c=clueOf(x); return {ok:same(answers[k]||'',x[0]),given:answers[k]||'',correct:chunk(x),clue:c?c.html.replace('&nbsp;',esc(x[0])):''}; }), homo.size?'Clue':'');
+    const x=items[i], clue=clueOf(x);
     body.innerHTML=`<div class="qcard">${prog(items.length,i)}<p class="muted">Listen to the word, then spell it.</p>
       <button class="btn big-audio" id="hear"><span aria-hidden="true">🔊</span> Play word</button>
+      ${clue?`<div class="homo-clue"><p class="muted" style="margin-bottom:4px">This word sounds the same as another word in your list. Use the clue to work out which spelling fits.</p>
+        <div class="clue" style="margin-bottom:10px">${clue.html}</div>${clue.said?'<button class="btn small" id="hearSent"><span aria-hidden="true">🔊</span> Hear the sentence</button>':''}</div>`:''}
       <div class="answer" style="margin-top:20px"><div id="ansf"></div></div>
       <div class="tools"><button class="btn primary" id="sub">${i+1<items.length?'Next':'Finish'}</button></div></div>`;
     const submit=()=>{ answers[i]=f.value.trim(); i++; next(); };
     const f=answerField($('#ansf'),{label:'Spell the word',placeholder:'Type the word',onEnter:submit});
     $('#hear').onclick=()=>speak(x[0]); $('#sub').onclick=submit;
+    if(clue&&clue.said) $('#hearSent').onclick=()=>speak(clue.said);
     speak(x[0]);
   }
   next();

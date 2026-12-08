@@ -229,7 +229,7 @@ window.CONTENT = {
   "sail":{"d":"A large sheet of cloth on a boat that catches the wind.","s":"The wind filled the boat's ___ and pushed it along."},
   "hear":{"d":"To take in sounds with your ears.","s":"Can you ___ the birds singing outside?"},
   "here":{"d":"In this place.","s":"Come over ___ and sit next to me."},
-  "some":{"d":"A number or amount of something, but not all.","s":"Can I have ___ of your chips?"},
+  "some":{"d":"A number or amount of something, but not all.","s":"Please pour ___ milk on my cereal."},
   "sum":{"d":"The answer you get when you add numbers together.","s":"The ___ of two and three is five."},
   "one":{"d":"The number 1.","s":"I have ___ nose and two eyes."},
   "won":{"d":"Came first in a game or race (in the past).","s":"Our team ___ the grand final!"},
